@@ -1,0 +1,23 @@
+# OPCIONAL — copie para .github/workflows/ do repositório de um projeto (ex.: soneh-sense).
+# Quando o diário do projeto mudar, o soneh.com.br é republicado na hora,
+# em vez de esperar a rodada automática de 3 em 3 horas.
+#
+# Precisa de um segredo SONEH_SITE_TOKEN no repositório do projeto:
+# token fine-grained com acesso só ao repositório soneh-site, permissão "Contents: Read and write".
+name: Avisar site SONEH
+
+on:
+  push:
+    branches: [main]
+    paths: ["docs/diario.json"]
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -fsS -X POST \
+            -H "Authorization: Bearer ${{ secrets.SONEH_SITE_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/sempreperto/soneh-site/dispatches \
+            -d '{"event_type":"projeto-atualizado"}'

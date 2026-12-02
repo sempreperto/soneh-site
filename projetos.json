@@ -1,0 +1,26 @@
+{
+  "marca": {
+    "nome": "SONEH",
+    "dominio": "https://soneh.com.br",
+    "frase": "Sensores, automação e visão computacional, construídos em público.",
+    "descricao": "Projetos brasileiros de hardware e software com ESP32, Raspberry Pi e processamento local. Cada projeto tem uma página que se atualiza sozinha conforme o trabalho avança.",
+    "autor": "Adelson",
+    "local": "Paraná, Brasil",
+    "github": "https://github.com/sempreperto",
+    "linkedin": "",
+    "email": ""
+  },
+  "projetos": [
+    {
+      "slug": "sense",
+      "nome": "SONEH Sense",
+      "frase": "Presença sem câmera. Só com Wi-Fi.",
+      "resumo": "Sensor de presença que detecta movimento pela variação do sinal Wi-Fi (CSI), usando plaquinhas ESP32 e processamento local, sem nuvem.",
+      "fase": "Em desenvolvimento",
+      "site": "https://sense.soneh.com.br",
+      "repo": "sempreperto/soneh-sense",
+      "branch": "main",
+      "dados": "docs/diario.json"
+    }
+  ]
+}
